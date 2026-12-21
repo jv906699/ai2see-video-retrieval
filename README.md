@@ -37,3 +37,21 @@ Python 3.11 is recommended.
 
 ```bash
 python -m venv .venv
+
+## Stage 2 — Multi-view retrieval experiment
+
+The original main.py remains the frozen Stage 1 baseline.
+
+Stage 2 introduces a separate experimental implementation:
+
+- src/multiview_indexer.py: extracts full-frame, left-half and right-half views.
+- main_multiview.py: indexes and searches multi-view embeddings.
+- tests/test_multiview_aggregation.py: automated aggregation tests.
+- outputs/stage2_before_after_comparison.jpg: visual comparison of all 13 query results.
+
+### Multi-view CLI
+
+Build the multi-view index:
+
+```bash
+python main_multiview.py index --videos videos --out stage2_multiview_index --fps 2 --batch-size 32
