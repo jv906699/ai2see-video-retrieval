@@ -90,3 +90,16 @@ absence across every frame.
 | Updated evidence gate | 16 | 4 |
 
 See `STAGE3_REJECTION_NOTES.md` and `STAGE3_COMPARISON.md` for details.
+
+
+## Stage 4 — Final repeated search
+
+Final answers: `answers.json`.
+
+Documentation: `STAGE4_REPORT.md`, `STAGE4_MEASUREMENTS.md`, `STAGE4_FAILURE_ANALYSES.md`, `STAGE4_AI_LOG.md`.
+
+Index: `python main_multiview.py index --videos <VIDEO_DIR> --out <INDEX_DIR> --fps 2.0 --batch-size 32`
+
+Search: `python main_multiview.py search --index <INDEX_DIR> --queries <QUERIES_JSON> --out <ANSWERS_JSON>`
+
+Original MP4 videos remain outside the repository.

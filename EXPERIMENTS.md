@@ -231,3 +231,7 @@ Three tests in `tests/test_stage3_evidence_gate.py` passed:
 - Unannotated retrieval results are preserved.
 
 See `STAGE3_REJECTION_NOTES.md` for the full methodology and limitations.
+
+
+# Stage 4
+See STAGE4_REPORT.md and STAGE4_MEASUREMENTS.md for final index measurements, historical search benchmarks, methodology and limitations.

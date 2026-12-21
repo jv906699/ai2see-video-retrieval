@@ -39,3 +39,9 @@
 - Added `STAGE3_REJECTION_NOTES.md` and `STAGE3_COMPARISON.md`.
 - Added three evidence-gate unit tests; all passed.
 - Confirmed Q01–Q13 remain unchanged from the original multiview results.
+
+
+## Stage 4
+- Added 24-query answers.json.
+- Built the final 1,440-view multiview index.
+- Added Stage 4 report, measurements, failure analyses and AI log.
