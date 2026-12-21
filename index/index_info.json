@@ -1,0 +1,10 @@
+{
+  "model": "openai/clip-vit-base-patch32",
+  "device": "cuda",
+  "sampling_fps": 2.0,
+  "batch_size": 32,
+  "total_frames": 240,
+  "embedding_dimension": 512,
+  "similarity": "cosine_similarity_via_inner_product",
+  "indexing_time_seconds": 173.6067
+}

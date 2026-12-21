@@ -1,0 +1,8 @@
+
+torch
+transformers
+opencv-python-headless
+numpy
+Pillow
+faiss-cpu
+tqdm
