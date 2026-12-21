@@ -11,3 +11,17 @@ videos/
 *.mp4
 *.avi
 *.mov
+
+# Private Stage 3 assessment materials
+AI2SEE_Stage_3.zip
+stage3_package/
+
+# Generated indexes
+stage2_baseline_index/
+stage2_multiview_index/
+
+# Private video-derived inspection images
+stage3_candidate_frames/
+stage3_verification_frames/
+stage3_all_candidates_contact_sheet.jpg
+outputs/stage3_candidate_inspection.jpg

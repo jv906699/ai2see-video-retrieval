@@ -1,0 +1,37 @@
+{
+  "Q14": {
+    "status": "NOT_FOUND",
+    "evidence": "Gym scene retrieved, but no cyclist riding across the wooden gym floor was observed."
+  },
+  "Q15": {
+    "status": "FOUND",
+    "video_id": "V1",
+    "time_s": 6.0,
+    "evidence": "Freestanding sign on a slim pole visibly stands beside the pale waiting-room wall.",
+    "score": 0.2281
+  },
+  "Q16": {
+    "status": "NOT_FOUND",
+    "evidence": "A bus is visible, but it is light-coloured rather than bright yellow."
+  },
+  "Q17": {
+    "status": "FOUND",
+    "video_id": "V1",
+    "time_s": 8.5,
+    "evidence": "Light-coloured handbag visible with a seated person wearing a light top on a black bench."
+  },
+  "Q18": {
+    "status": "NOT_FOUND",
+    "evidence": "Locker-lined hallway is visible, but no bright yellow motorcycle helmet was observed."
+  },
+  "Q19": {
+    "status": "FOUND",
+    "video_id": "V4",
+    "time_s": 20.0,
+    "evidence": "Snack-table interaction is visible; dark sunglasses detail could not be independently confirmed."
+  },
+  "Q20": {
+    "status": "NOT_FOUND",
+    "evidence": "Waiting-room scene retrieved, but no red bicycle beside the pink bench was observed."
+  }
+}

@@ -50,3 +50,56 @@ Indexing: 366.432 seconds baseline vs 385.201 seconds multi-view.
 ## Decision
 Retain the original baseline unchanged. Keep multi-view as a separate
 experimental implementation and report both improvements and regressions.
+# Stage 3 — AI Assistance and Engineering Log
+
+## Investigation
+
+Extended evaluation to Q14–Q20, using the four supplied videos and
+the existing baseline and multiview retrieval indexes.
+
+Saved the original baseline and multiview results for all 20 queries
+before applying rejection decisions.
+
+## Rejection experiments
+
+Evaluated a single CLIP similarity threshold. Scores overlapped between
+genuine and missing-match examples, and the selected threshold rejected
+all examples. The threshold was not adopted.
+
+Evaluated positive-versus-counterfactual prompt margins. These also
+failed to separate the reviewed examples reliably.
+
+## Engineering decision
+
+Implemented a human-reviewed visual evidence gate in `main_stage3.py`.
+The gate applies explicit annotations and preserves unannotated results.
+It is intentionally documented as human-in-the-loop rather than an
+autonomous CLIP rejection classifier.
+
+## Evidence review
+
+- Q14: NOT_FOUND.
+- Q15: FOUND, V1 at 6.0 seconds; verified score 0.2281.
+- Q16: NOT_FOUND.
+- Q17: FOUND, V1 at 8.5 seconds.
+- Q18: NOT_FOUND.
+- Q19: FOUND, V4 at 20.0 seconds; sunglasses detail uncertain.
+- Q20: NOT_FOUND.
+
+Visual decisions are based on inspected samples, not exhaustive
+frame-by-frame proof of absence. The holdout was not fully blinded.
+
+## Verification
+
+- Generated 20 updated query results.
+- Confirmed Q01–Q13 are unchanged from multiview results.
+- Confirmed 16 FOUND and 4 NOT_FOUND.
+- Three tests in `tests/test_stage3_evidence_gate.py` passed.
+- Saved rejection notes and the three-system comparison report.
+
+## Limitations
+
+The current rejection gate requires human review. Similarity thresholding
+and the tested prompt-margin approach were not sufficiently reliable.
+No full-dataset accuracy claim is made because Q01–Q13 lack independent
+Stage 3 ground-truth review.

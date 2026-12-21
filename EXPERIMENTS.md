@@ -145,3 +145,89 @@ context. The method increases index storage and metadata.
 The multi-view pipeline is retained as an experimental implementation.
 The original Stage 1 baseline remains unchanged. No universal improvement
 is claimed.
+# Stage 3 — Rejection and Evidence Evaluation
+
+## Setup
+
+- Videos: V1–V4
+- Queries: Q01–Q20
+- Baseline: frozen CLIP ViT-B/32 retrieval
+- Improved retrieval: full-frame, left-half and right-half views
+- Rejection evaluation: Q14–Q20
+
+## Why similarity thresholding was not adopted
+
+A single CLIP similarity threshold was evaluated using Q14–Q17 as
+the development subset and Q18–Q20 as the reporting holdout.
+
+The scores overlapped. For example, missing-match Q14 scored 0.3141,
+while genuine-match Q17 scored 0.2544. Missing-match Q18 scored 0.3084.
+
+The selected threshold was 1.0 and produced balanced accuracy of 0.5
+on both subsets, rejecting all examples. It was not useful.
+
+## Positive-versus-counterfactual prompt experiment
+
+Positive and counterfactual text prompts were compared on candidate
+frames. The margins did not separate genuine and missing matches
+reliably. Q14, a missing match, had a positive margin of +0.0107,
+while genuine Q15 had a negative margin of -0.0273.
+
+This approach was not adopted as a rejection rule.
+Raw measurements are saved in `stage3_contrastive_scores.json`.
+
+## Adopted evidence gate
+
+The implemented rule is human-reviewed:
+
+1. CLIP proposes candidate frames.
+2. A reviewer inspects the visual evidence against the query.
+3. Unsupported requests are labelled NOT_FOUND.
+4. Supported requests retain FOUND with the reviewed video and timestamp.
+5. Unannotated queries retain their original retrieval result.
+
+This is not an autonomous rejection model.
+
+## Q14–Q20 reviewed outcomes
+
+| Query | Decision | Reviewed candidate |
+|---|---|---|
+| Q14 | NOT_FOUND | Gym scene, but no cyclist on the wooden floor observed |
+| Q15 | FOUND | V1, 6.0 s — sign beside pale wall |
+| Q16 | NOT_FOUND | Bus was light-coloured, not bright yellow |
+| Q17 | FOUND | V1, 8.5 s — handbag, seated person and black bench |
+| Q18 | NOT_FOUND | Yellow motorcycle helmet not observed |
+| Q19 | FOUND, qualified | V4, 20.0 s — snack-table interaction; sunglasses uncertain |
+| Q20 | NOT_FOUND | Red bicycle beside pink bench not observed |
+
+Decisions are based on inspected visual samples and candidate frames,
+not exhaustive frame-by-frame proof of absence. Q19 is qualified because
+the sunglasses attribute could not be independently confirmed.
+
+## Baseline and updated comparison
+
+| System | Queries | FOUND | NOT_FOUND |
+|---|---:|---:|---:|
+| Baseline CLIP | 20 | 20 | 0 |
+| Multi-view CLIP | 20 | 20 | 0 |
+| Updated evidence gate | 20 | 16 | 4 |
+
+The four rejected retrievals are Q14, Q16, Q18 and Q20.
+Q15, Q17 and Q19 were retained.
+
+Q01–Q13 were not independently ground-truth reviewed in Stage 3.
+Consequently, full-dataset precision, recall and accuracy are not claimed.
+
+The development subset was Q14–Q17 and the reporting holdout was
+Q18–Q20. The holdout labels had already been provisionally inspected
+during broader initial review, so this was not a fully blinded evaluation.
+
+## Automated verification
+
+Three tests in `tests/test_stage3_evidence_gate.py` passed:
+
+- NOT_FOUND annotations reject retrieval results.
+- FOUND annotations use reviewed video, timestamp and score.
+- Unannotated retrieval results are preserved.
+
+See `STAGE3_REJECTION_NOTES.md` for the full methodology and limitations.

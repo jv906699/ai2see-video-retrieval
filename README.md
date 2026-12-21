@@ -55,3 +55,38 @@ Build the multi-view index:
 
 ```bash
 python main_multiview.py index --videos videos --out stage2_multiview_index --fps 2 --batch-size 32
+## Stage 3 — Evidence-based NOT_FOUND handling
+
+Stage 3 evaluates seven additional queries (Q14–Q20), bringing the
+evaluation set to 20 queries across V1–V4.
+
+The original `main.py` baseline and `main_multiview.py` implementation
+remain separate. Stage 3 adds:
+
+- `main_stage3.py`: applies reviewed evidence annotations to retrieval results.
+- `stage3_evidence_annotations.json`: records reviewed decisions.
+- `stage3_updated_all_20.json`: updated 20-query output.
+- `STAGE3_REJECTION_NOTES.md`: rejection experiments and methodology.
+- `STAGE3_COMPARISON.md`: baseline, multiview and updated result comparison.
+- `tests/test_stage3_evidence_gate.py`: evidence-gate unit tests.
+
+### Rejection approach
+
+CLIP retrieves candidate frames. A human reviewer checks whether the
+requested objects, attributes and scene relationships are visibly
+supported. Unsupported requests receive `NOT_FOUND`; supported requests
+retain the `FOUND` format.
+
+This is a human-in-the-loop evidence gate, not an autonomous learned
+rejection classifier. The inspected samples do not establish exhaustive
+absence across every frame.
+
+### Stage 3 result summary
+
+| System | FOUND | NOT_FOUND |
+|---|---:|---:|
+| Baseline CLIP | 20 | 0 |
+| Multi-view CLIP | 20 | 0 |
+| Updated evidence gate | 16 | 4 |
+
+See `STAGE3_REJECTION_NOTES.md` and `STAGE3_COMPARISON.md` for details.

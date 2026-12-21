@@ -1,0 +1,37 @@
+{
+  "Q14": {
+    "positive_score": 0.2758,
+    "counterfactual_score": 0.2651,
+    "margin": 0.0107
+  },
+  "Q15": {
+    "positive_score": 0.1715,
+    "counterfactual_score": 0.1988,
+    "margin": -0.0273
+  },
+  "Q16": {
+    "positive_score": 0.2677,
+    "counterfactual_score": 0.2855,
+    "margin": -0.0178
+  },
+  "Q17": {
+    "positive_score": 0.2215,
+    "counterfactual_score": 0.2364,
+    "margin": -0.0148
+  },
+  "Q18": {
+    "positive_score": 0.2351,
+    "counterfactual_score": 0.2936,
+    "margin": -0.0585
+  },
+  "Q19": {
+    "positive_score": 0.2165,
+    "counterfactual_score": 0.2327,
+    "margin": -0.0162
+  },
+  "Q20": {
+    "positive_score": 0.1861,
+    "counterfactual_score": 0.1894,
+    "margin": -0.0033
+  }
+}
